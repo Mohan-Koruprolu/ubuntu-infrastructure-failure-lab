@@ -1,0 +1,24 @@
+name: Virtualization labs
+on:
+  push:
+    paths:
+      - 'scripts/qemu-lab.sh'
+      - 'scripts/lxd-lab.sh'
+      - '.github/workflows/virtualization.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qemu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y qemu-system-x86 busybox-static cpio
+      - run: bash scripts/qemu-lab.sh
+  lxd:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/lxd-lab.sh

@@ -1,5 +1,7 @@
 # Ubuntu Infrastructure Failure Lab
 
+**[Engineering handbook: beginner to expert, architecture diagrams, runbooks and interview guide](docs/engineering-handbook.md)**
+
 Reproduce connectivity faults, isolate the failing layer and verify recovery. AI-assisted lab; no production infrastructure is modified.
 
 ```sh
@@ -22,6 +24,6 @@ With kind, Docker and kubectl available, run `bash scripts/kind-lab.sh`. The scr
 - [Regression tests](test_endpoints.py) cover null, ready/unready endpoints and malformed responses.
 - [Successful rerun](https://github.com/Mohan-Koruprolu/ubuntu-infrastructure-failure-lab/actions/runs/52087280307) verifies the actual cluster experiment after the correction.
 
-This establishes Service endpoint recovery, not every possible network failure. The [virtualization workflow](https://github.com/Mohan-Koruprolu/ubuntu-infrastructure-failure-lab/actions/workflows/virtualization.yml) also exercises QEMU guest boot (KVM when available, TCG otherwise) and LXD container lifecycle and memory limits. Check the actual run outcome and reported accelerator. OVS and additional cross-layer incidents remain future scenarios.
+This establishes Service endpoint recovery, not every possible network failure. The [virtualization workflow](https://github.com/Mohan-Koruprolu/ubuntu-infrastructure-failure-lab/actions/workflows/virtualization.yml) also exercises QEMU guest boot (KVM when available, TCG otherwise) and LXD container lifecycle and memory limits. [Virtualization CI passed](https://github.com/Mohan-Koruprolu/ubuntu-infrastructure-failure-lab/actions/runs/52088052753); the logs confirm KVM acceleration, guest boot/shutdown and LXD cgroup memory limit/lifecycle verification. OVS and additional cross-layer incidents remain future scenarios.
 
 [CI](https://github.com/Mohan-Koruprolu/ubuntu-infrastructure-failure-lab/actions)

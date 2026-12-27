@@ -9,8 +9,8 @@ kind create cluster --name "$name" --kubeconfig "$cfg" --wait 120s
 k() { kubectl --kubeconfig "$cfg" --namespace failure-lab "$@"; }
 k apply -f k8s/lab.yaml
 k rollout status deployment/web --timeout=180s
-ready() { k get endpointslices -l kubernetes.io/service-name=web -o json | python3 -c 'import json,sys; print(sum(e.get("conditions",{}).get("ready") is True for s in json.load(sys.stdin)["items"] for e in s.get("endpoints",[])))'; }
-wait_count() { for i in $(seq 1 30); do if [ "$(ready)" = "$1" ]; then return 0; fi; sleep 2; done; return 1; }
+ready() { k get endpointslices -l kubernetes.io/service-name=web -o json | python3 endpoints.py; }
+wait_count() { for i in $(seq 1 30); do local observed; if observed=$(ready) && [ "$observed" = "$1" ]; then return 0; fi; sleep 2; done; return 1; }
 wait_count 1
 k patch service web -p '{"spec":{"selector":{"app":"missing"}}}'
 wait_count 0

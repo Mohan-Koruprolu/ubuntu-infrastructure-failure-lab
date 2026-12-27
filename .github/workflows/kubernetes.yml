@@ -1,0 +1,20 @@
+name: Kubernetes failure lab
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  selector-outage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+      - uses: azure/setup-kubectl@v4
+        with:
+          version: 'v1.32.3'
+      - run: |
+          go install sigs.k8s.io/kind@v0.27.0
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - run: bash scripts/kind-lab.sh
